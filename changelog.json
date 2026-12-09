@@ -5,6 +5,16 @@
 		{
 			"changes": [
 				{
+					"kind": "changed",
+					"summary": "License: production use depends on good standing under any commercial agreement with the Licensor, and the license gains a termination clause with a 30-day cure period"
+				}
+			],
+			"date": "2026-12-09",
+			"version": "0.2.0-beta.4"
+		},
+		{
+			"changes": [
+				{
 					"detail": "support_attachments, support_diagnostics and support_recipients (new in 0.2.0-beta.0) key their rows by uuid, like support_tickets, instead of a bigserial: an application that already kept these records (with uuid ids) can grow its own tables into the package's in place, without renumbering. SupportAttachment, SupportDiagnostic and SupportRecipient ids are strings, and attachments.remove, diagnostics.remove and recipients.remove take one. No application has these tables yet outside the betas.",
 					"kind": "changed",
 					"summary": "Attachments, diagnostics and recipients have uuid ids",
