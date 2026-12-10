@@ -5,6 +5,44 @@
 		{
 			"changes": [
 				{
+					"detail": "The drizzle-orm peer range moves from >=1.0.0-rc.4 to >=1.0.0-rc.6: the declarations of the exported tables carry rc.6's table config and are not assignable to an older drizzle's PgTable.",
+					"kind": "breaking",
+					"migration": {
+						"instruction": "Upgrade drizzle-orm (and drizzle-kit) to 1.0.0-rc.6 alongside this release.",
+						"manual": true
+					},
+					"summary": "Requires drizzle-orm 1.0.0-rc.6 or newer",
+					"symbols": [
+						"supportTickets",
+						"supportMessages",
+						"supportEvents",
+						"supportAttachments",
+						"supportDiagnostics",
+						"supportRecipients",
+						"supportDrizzleSchema"
+					]
+				},
+				{
+					"detail": "The published declarations were built with drizzle-orm 1.0.0-rc.4. rc.5 added a required isAlias field to the table config, so under rc.6 the exported tables were not assignable to PgTable and an application passing them to drizzle({ schema }) or relations failed to typecheck. The package is now built against rc.6; its own code needed no changes for the rc.5 and rc.6 breaking changes.",
+					"kind": "fixed",
+					"summary": "Tables typecheck as PgTable under drizzle-orm 1.0.0-rc.6",
+					"symbols": [
+						"supportTickets",
+						"supportMessages",
+						"supportEvents",
+						"supportAttachments",
+						"supportDiagnostics",
+						"supportRecipients",
+						"supportDrizzleSchema"
+					]
+				}
+			],
+			"date": "2026-12-10",
+			"version": "0.2.0-beta.5"
+		},
+		{
+			"changes": [
+				{
 					"kind": "changed",
 					"summary": "License: production use depends on good standing under any commercial agreement with the Licensor, and the license gains a termination clause with a 30-day cure period"
 				}
