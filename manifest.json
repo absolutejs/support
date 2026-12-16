@@ -1,0 +1,31 @@
+{
+  "contract": 2,
+  "identity": {
+    "name": "@absolutejs/support",
+    "category": "support",
+    "tagline": "Create support tickets with application context",
+    "description": "Support tickets for AbsoluteJS applications: a report becomes a ticket with its context (page, browser, release, error, replay), a threaded conversation with internal notes, assignment, priority and status, and response-time analytics. Drizzle-native, Postgres.",
+    "docsUrl": "https://github.com/absolutejs/support"
+  },
+  "discovery": {
+    "intents": ["create support tickets with application context"],
+    "keywords": ["support"]
+  },
+  "integration": {
+    "mode": "code-first",
+    "description": "Import @absolutejs/support in application code. Additional entry points include ./drizzle."
+  },
+  "settings": {
+    "type": "object",
+    "properties": {}
+  },
+  "wiring": [],
+  "requires": {
+    "peers": [
+      {
+        "name": "drizzle-orm",
+        "range": ">=1.0.0-rc.6 <2"
+      }
+    ]
+  }
+}

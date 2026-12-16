@@ -5,6 +5,16 @@
 		{
 			"changes": [
 				{
+					"kind": "added",
+					"summary": "Expose a contract 2 package manifest for discovery by developers, agent catalogs and Doctor."
+				}
+			],
+			"date": "2026-12-16",
+			"version": "0.2.0-beta.6"
+		},
+		{
+			"changes": [
+				{
 					"detail": "The drizzle-orm peer range moves from >=1.0.0-rc.4 to >=1.0.0-rc.6: the declarations of the exported tables carry rc.6's table config and are not assignable to an older drizzle's PgTable.",
 					"kind": "breaking",
 					"migration": {
