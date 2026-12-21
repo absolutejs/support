@@ -1,6 +1,6 @@
 {
   "name": "@absolutejs/support",
-  "version": "0.2.0-beta.6",
+  "version": "0.2.0-beta.7",
   "description": "Support tickets for AbsoluteJS applications: a report becomes a ticket with its context (page, browser, release, error, replay), a threaded conversation with internal notes, assignment, priority and status, and response-time analytics. Drizzle-native, Postgres.",
   "repository": {
     "type": "git",
@@ -27,6 +27,11 @@
       "import": "./dist/drizzle.js",
       "default": "./dist/drizzle.js"
     },
+    "./health": {
+      "types": "./dist/health.d.ts",
+      "import": "./dist/health.js",
+      "default": "./dist/health.js"
+    },
     "./manifest": {
       "types": "./manifest.d.mts",
       "import": "./manifest.mjs",
@@ -48,7 +53,7 @@
     "manifest.d.mts"
   ],
   "scripts": {
-    "build": "rm -rf dist && bun build src/index.ts src/drizzle.ts --outdir dist --root ./src --sourcemap --target=bun --external drizzle-orm --external 'drizzle-orm/*' && tsc --project tsconfig.build.json",
+    "build": "rm -rf dist && bun build src/index.ts src/drizzle.ts src/health.ts --outdir dist --root ./src --sourcemap --target=bun --external drizzle-orm --external 'drizzle-orm/*' && tsc --project tsconfig.build.json",
     "test": "bun test",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write \"./**/*.{ts,json,md}\"",
@@ -66,10 +71,12 @@
     "postgres"
   ],
   "peerDependencies": {
+    "@absolutejs/health": ">=0.6.0 <0.8.0",
     "drizzle-orm": ">=1.0.0-rc.6 <2"
   },
   "devDependencies": {
-    "@absolutejs/changelog": "^0.10.3",
+    "@absolutejs/changelog": "^0.10.6",
+    "@absolutejs/health": "0.7.0",
     "@electric-sql/pglite": "0.3.14",
     "@types/bun": "1.3.14",
     "drizzle-orm": "1.0.0-rc.6",
@@ -78,5 +85,10 @@
   },
   "absolutejs": {
     "manifestContract": 2
+  },
+  "peerDependenciesMeta": {
+    "@absolutejs/health": {
+      "optional": true
+    }
   }
 }
