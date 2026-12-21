@@ -5,6 +5,20 @@
 		{
 			"changes": [
 				{
+					"detail": "`@absolutejs/support/health` exports `createSupportHealthChecks` for `@absolutejs/health`. `support_desk` covers the desk's database work and fails at once when the support tables are missing or out of date; `support_notify` covers the app's `onChange`, whose failures no longer count against the desk because the change was stored. Given `database: { db }`, `support_backlog` warns on tickets left waiting on the agents (`answerWithinMs`, 24 h), diagnostic bundles kept past expiry (`purgeGraceMs`, 24 h) and categories whose new tickets reach no recipient, once recipients are in use. `createSupportDesk` records everything itself; no message holds a ticket, message or person. `@absolutejs/health` is an optional peer.",
+					"kind": "added",
+					"summary": "Health checks for the support desk, its notifications and its backlog",
+					"symbols": [
+						"createSupportHealthChecks"
+					]
+				}
+			],
+			"date": "2026-12-21",
+			"version": "0.2.0-beta.7"
+		},
+		{
+			"changes": [
+				{
 					"kind": "added",
 					"summary": "Expose a contract 2 package manifest for discovery by developers, agent catalogs and Doctor."
 				}

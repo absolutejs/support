@@ -135,6 +135,29 @@ await desk.remove(ticketId, actor); // out of every list and read
 - `analytics` reports medians, not means: one ticket left open for a month
   should not hide that most were answered within the hour.
 
+## Health checks
+
+`@absolutejs/support/health` gives `@absolutejs/health` described checks, all for the team.
+
+```ts
+import { createHealthChecker } from "@absolutejs/health";
+import { createSupportHealthChecks } from "@absolutejs/support/health";
+
+const checker = createHealthChecker({
+  checks: createSupportHealthChecks({ database: { db } }),
+});
+```
+
+Nothing to wire: `createSupportDesk` records every operation and every change it hands to `onChange`. An `onChange` that throws counts against notifications, not the desk, since the change was stored. No message holds a ticket, message or person.
+
+| Check             | Fails or warns when                                                                                                                                                                                                                                  |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `support_desk`    | Desk operations fail in the database. 3 in a row, or half of 5 or more, fails; missing support tables fail at once.                                                                                                                                  |
+| `support_notify`  | `onChange` fails, so requesters and agents aren't told about new tickets and replies.                                                                                                                                                                |
+| `support_backlog` | With `database`: tickets have waited on the agents longer than `answerWithinMs` (24 h), diagnostic bundles are stored longer than `purgeGraceMs` (24 h) past expiry, or new tickets of a category reach no recipient (only once you add recipients). |
+
+Options: `windowMs` (15 min), `failAfter` (3), `graceMs` (2 min), `database`, `exclude`, `describe` and `group`. `@absolutejs/health` is an optional peer.
+
 ## Licence
 
 BSL 1.1, changing to Apache 2.0 on the change date in `LICENSE`. Production

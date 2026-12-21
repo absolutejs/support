@@ -41,6 +41,7 @@ import {
   type TicketPriority,
   type TicketStatus,
 } from "./drizzle";
+import { watchNotify, watchSupportDesk } from "./healthLog";
 
 export type AnyPgDatabase = PgAsyncDatabase<any, any>;
 
@@ -357,8 +358,10 @@ const median = (values: number[]) => {
 
 export const createSupportDesk = (options: CreateSupportDeskOptions) => {
   const { db, onChange } = options;
+  // Each change handed to the app, and every desk operation below, is
+  // recorded for `@absolutejs/support/health`.
   const notify = async (change: TicketChange) => {
-    if (onChange) await onChange(change);
+    if (onChange) await watchNotify(change.kind, async () => onChange(change));
   };
 
   const findTicket = async (ticketId: string) => {
@@ -1274,7 +1277,7 @@ export const createSupportDesk = (options: CreateSupportDeskOptions) => {
     },
   };
 
-  return {
+  return watchSupportDesk({
     analytics,
     assign,
     attachments,
@@ -1296,7 +1299,7 @@ export const createSupportDesk = (options: CreateSupportDeskOptions) => {
     statusCounts,
     unreadCount,
     verdict,
-  };
+  });
 };
 
 export type SupportDesk = ReturnType<typeof createSupportDesk>;
