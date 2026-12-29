@@ -1,6 +1,6 @@
 {
   "name": "@absolutejs/support",
-  "version": "0.2.0-beta.7",
+  "version": "0.2.0-beta.8",
   "description": "Support tickets for AbsoluteJS applications: a report becomes a ticket with its context (page, browser, release, error, replay), a threaded conversation with internal notes, assignment, priority and status, and response-time analytics. Drizzle-native, Postgres.",
   "repository": {
     "type": "git",
@@ -37,7 +37,8 @@
       "import": "./manifest.mjs",
       "default": "./manifest.mjs"
     },
-    "./manifest.json": "./manifest.json"
+    "./manifest.json": "./manifest.json",
+    "./diagnostics": "./diagnostics.mjs"
   },
   "publishConfig": {
     "access": "public"
@@ -50,7 +51,8 @@
     "dist",
     "manifest.json",
     "manifest.mjs",
-    "manifest.d.mts"
+    "manifest.d.mts",
+    "diagnostics.mjs"
   ],
   "scripts": {
     "build": "rm -rf dist && bun build src/index.ts src/drizzle.ts src/health.ts --outdir dist --root ./src --sourcemap --target=bun --external drizzle-orm --external 'drizzle-orm/*' && tsc --project tsconfig.build.json",
@@ -84,7 +86,9 @@
     "typescript": "5.9.3"
   },
   "absolutejs": {
-    "manifestContract": 2
+    "manifestContract": 2,
+    "doctorContract": 1,
+    "doctorHostChecks": true
   },
   "peerDependenciesMeta": {
     "@absolutejs/health": {
